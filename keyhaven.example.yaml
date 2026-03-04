@@ -1,0 +1,27 @@
+# KeyHaven Configuration
+# Copy to keyhaven.yaml and adjust for your environment.
+# Environment variables (KEYHAVEN_*) override these values.
+
+# Provider: local | aws-kms | azure-keyvault
+provider: local
+
+# Local provider settings
+vault_path: keyhaven.vault.db
+audit_db_path: keyhaven.audit.db
+
+# AWS KMS settings (only used when provider: aws-kms)
+aws_region: us-east-1
+# aws_endpoint_url: http://localhost:4566  # LocalStack
+
+# Azure Key Vault settings (only used when provider: azure-keyvault)
+# azure_vault_url: https://my-vault.vault.azure.net
+
+# Key defaults
+default_ttl_days: 365
+
+# Rotation policy defaults
+rotation_max_age_days: 90
+rotation_warning_days: 14
+
+# Logging
+log_level: INFO
